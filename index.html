@@ -207,6 +207,17 @@
       z-index: 100;
     }
 
+    /* Bản đồ học tập kiểu Duolingo */
+    .map-banner { border-radius: 18px; color: #fff; padding: 14px 16px; border-bottom: 5px solid rgba(0,0,0,0.2); }
+    .map-row { display: flex; flex-direction: column; align-items: center; margin: 14px 0; position: relative; }
+    .map-node { width: 72px; height: 64px; border-radius: 50%; background: var(--c); color: #fff; font-size: 28px; font-weight: 900; border: 0; box-shadow: 0 6px 0 var(--d); transition: transform .08s ease, box-shadow .08s ease; cursor: pointer; position: relative; font-family: inherit; }
+    .map-node:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--d); }
+    .map-node.locked { background: #e5e5e5; box-shadow: 0 6px 0 #b7b7b7; color: #afafaf; cursor: not-allowed; font-size: 24px; }
+    .map-node.current::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 4px solid var(--r, var(--c)); }
+    .map-bubble { background: #fff; border: 2px solid #e5e5e5; color: var(--c); font-weight: 900; font-size: 13px; letter-spacing: .04em; padding: 6px 12px; border-radius: 12px; margin-bottom: 12px; position: relative; animation: bob 1.2s ease-in-out infinite; }
+    .map-bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; background: #fff; border-right: 2px solid #e5e5e5; border-bottom: 2px solid #e5e5e5; transform: translateX(-50%) rotate(45deg); }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+
     /* Thẻ chọn chủ đề ở màn hình sảnh */
     .topic-card {
       border: 2px solid #e5e5e5;
@@ -242,59 +253,19 @@
       <div class="flex items-center justify-between mb-6">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-2xl bg-duo-green flex items-center justify-center text-white text-2xl shadow-sm">
-            🦉
+            <svg viewBox="0 0 48 48" width="42" height="42"><path d="M9 15L13 5L21 12Z" fill="#fff"/><path d="M39 15L35 5L27 12Z" fill="#fff"/><circle cx="24" cy="26" r="17" fill="#fff"/><circle cx="17" cy="24" r="5.2" fill="#3c3c3c"/><circle cx="31" cy="24" r="5.2" fill="#3c3c3c"/><circle cx="15.2" cy="22" r="1.9" fill="#fff"/><circle cx="29.2" cy="22" r="1.9" fill="#fff"/><ellipse cx="9.5" cy="31" rx="3.2" ry="2" fill="#ffb3c1"/><ellipse cx="38.5" cy="31" rx="3.2" ry="2" fill="#ffb3c1"/><path d="M21.5 29L26.5 29L24 33.5Z" fill="#ff9600"/></svg>
           </div>
           <div>
-            <h1 class="text-xl sm:text-2xl font-black text-gray-800 leading-tight">Góc Ôn Tập Tiếng Anh</h1>
-            <p class="text-xs sm:text-sm font-bold text-gray-400">Học ít mỗi ngày • Nhớ lâu dài hạn</p>
+            <h1 class="text-xl sm:text-2xl font-black text-gray-800 leading-tight">Ôn Tập</h1>
+            <p class="text-xs sm:text-sm font-bold text-gray-400">Không bao giờ bỏ cuộc</p>
           </div>
-        </div>
-        <button id="btn-reset-progress" title="Xóa lịch sử ôn tập" class="text-xs font-extrabold text-gray-400 hover:text-duo-red px-3 py-2 rounded-xl border border-gray-200 transition">
-          Đặt lại tiến độ
-        </button>
-      </div>
-
-      <!-- Thống kê nhanh độ thành thạo -->
-      <div class="bg-blue-50/70 border-2 border-duo-blue/30 rounded-2xl p-4 mb-6 flex items-center justify-between gap-4">
-        <div>
-          <div class="text-xs font-extrabold uppercase tracking-wider text-duo-blue">Kho kiến thức hiện tại</div>
-          <div class="text-lg sm:text-xl font-black text-gray-800 mt-0.5">
-            <span id="lobby-mastered-count">0</span> / <span id="lobby-total-count">0</span> mục đã thành thạo
-          </div>
-          <p class="text-xs font-bold text-gray-500 mt-1">Hệ thống tự động ưu tiên các từ/câu bạn hay nhầm lẫn.</p>
-        </div>
-        <div class="w-16 h-16 rounded-2xl bg-white border-2 border-duo-blue/20 flex flex-col items-center justify-center shrink-0 shadow-sm">
-          <span class="text-xl">🧠</span>
-          <span id="lobby-mastery-pct" class="text-xs font-black text-duo-blue mt-0.5">0%</span>
         </div>
       </div>
 
-      <!-- Nút Ôn tập thông minh (Smart SRS Session - 5 câu ưu tiên nhất) -->
-      <div class="mb-7">
-        <button id="btn-start-smart" class="btn-3d w-full p-5 rounded-2xl bg-duo-green border-duo-greenDark text-white text-left flex items-center justify-between gap-4 shadow-md">
-          <div>
-            <div class="inline-flex items-center gap-1.5 bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-1.5">
-              <span>⚡</span>
-              <span>Đề xuất hôm nay • 5 câu</span>
-            </div>
-            <h2 class="text-lg sm:text-xl font-black">Ôn Tập Thông Minh (SRS)</h2>
-            <p id="smart-review-desc" class="text-xs sm:text-sm font-bold text-white/90 mt-0.5">
-              Tự động lọc câu hay sai & sinh đề ngẫu nhiên từ kho từ vựng
-            </p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-white text-duo-green flex items-center justify-center shrink-0 font-black text-xl shadow-sm">
-            ▶
-          </div>
-        </button>
-      </div>
+      <!-- Bản đồ -->
 
       <!-- Danh sách ôn tập theo từng Chủ đề (Unit) -->
-      <div class="mb-3 flex items-center justify-between">
-        <h3 class="text-sm font-black uppercase tracking-wider text-gray-400">Hoặc ôn theo từng chủ đề</h3>
-        <span class="text-xs font-bold text-duo-purple">Tự động sinh đề</span>
-      </div>
-
-      <div id="topic-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div id="topic-list" class="pb-8">
         <!-- Render bằng JS -->
       </div>
     </div>
@@ -994,48 +965,62 @@
      */
     function renderLobby() {
       SRS.load();
-      const stats = SRS.getStats();
-
-      document.getElementById('lobby-mastered-count').textContent = stats.mastered;
-      document.getElementById('lobby-total-count').textContent = stats.total;
-      document.getElementById('lobby-mastery-pct').textContent = `${stats.pct}%`;
-
-      const smartDesc = document.getElementById('smart-review-desc');
-      if (stats.weakCount > 0) {
-        smartDesc.textContent = `Đang có ${stats.weakCount} mục hay nhầm lẫn cần ôn lại ngay!`;
-      } else {
-        smartDesc.textContent = 'Tự động trộn 5 câu từ toàn bộ kho kiến thức để củng cố trí nhớ';
-      }
 
       const topicListEl = document.getElementById('topic-list');
-      topicListEl.innerHTML = TOPICS.map(topic => {
+      const face = (x, y, c = '#3c3c3c', b = '#ff9bb3') => `<circle cx="${x-4}" cy="${y}" r="1.9" fill="${c}"/><circle cx="${x+4}" cy="${y}" r="1.9" fill="${c}"/><ellipse cx="${x-7}" cy="${y+3.5}" rx="2.2" ry="1.4" fill="${b}"/><ellipse cx="${x+7}" cy="${y+3.5}" rx="2.2" ry="1.4" fill="${b}"/><path d="M${x-2.5} ${y+3} Q${x} ${y+6} ${x+2.5} ${y+3}" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      const mk = (w, body) => `<svg viewBox="0 0 48 48" width="${w}" height="${w}" style="display:block;margin:auto">${body}</svg>`;
+      const CHIBI = {
+        star: mk(44, `<polygon points="24,4 30,17 44,18 33,28 36,42 24,35 12,42 15,28 4,18 18,17" fill="#ffd84d" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>${face(24, 25)}`),
+        heart: mk(42, `<path d="M24 42C7 31 5 18 13 12C19 8 24 13 24 16C24 13 29 8 35 12C43 18 41 31 24 42Z" fill="#ff7aa8" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>${face(24, 23, '#3c3c3c', '#ffd1de')}`),
+        lock: mk(40, `<path d="M16 22V17a8 8 0 0116 0v5" stroke="#afafaf" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect x="10" y="21" width="28" height="21" rx="7" fill="#afafaf"/>${face(24, 30, '#fff', '#d0d0d0')}`),
+        trophy: mk(44, `<path d="M14 11H8v3a6 6 0 006 6M34 11h6v3a6 6 0 01-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 7h20v11a10 10 0 01-20 0z" fill="#ffd84d" stroke="#fff" stroke-width="2"/><rect x="21" y="28" width="6" height="7" fill="#ffd84d"/><rect x="14" y="35" width="20" height="6" rx="3" fill="#ffd84d" stroke="#fff" stroke-width="2"/>${face(24, 15)}`),
+        cup: mk(32, `<path d="M35 17h3a5 5 0 010 10h-3" stroke="#fff" stroke-width="3" fill="none"/><path d="M9 14h26v13a13 13 0 01-26 0z" fill="#fff"/><path d="M16 10c-2-2 2-4 0-6M22 10c-2-2 2-4 0-6M28 10c-2-2 2-4 0-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>${face(22, 24)}`)
+      };
+      const MAP_COLORS = [{ c: '#ff9600', d: '#e08400', r: '#1cb0f6' }, { c: '#1cb0f6', d: '#1899d6', r: '#ff9600' }, { c: '#58cc02', d: '#46a302', r: '#ff4b4b' }];
+      const OFFSETS = [0, 46, 66, 46, 0, -46, -66, -46];
+      const STEPS = 5;
+      let nodeCounter = 0;
+
+      topicListEl.innerHTML = TOPICS.slice(0, 1).map((topic, ti) => {
         const topicItems = [
           ...VOCAB_BANK.filter(v => v.topic === topic.id),
           ...SENTENCE_BANK.filter(s => s.topic === topic.id)
         ];
         const masteredInTopic = topicItems.filter(item => SRS.getRecord(item.id).mastery >= 2).length;
         const pct = topicItems.length ? Math.round((masteredInTopic / topicItems.length) * 100) : 0;
+        const col = MAP_COLORS[ti % MAP_COLORS.length];
+        const done = pct >= 100 ? STEPS : Math.min(STEPS - 1, Math.floor(pct / (100 / STEPS)));
+
+        let nodes = '';
+        for (let i = 0; i < STEPS; i++) {
+          const state = i < done ? 'done' : (i === done ? 'current' : 'locked');
+          const isTrophy = i === STEPS - 1;
+          const inner = state === 'locked' ? CHIBI.lock : (isTrophy ? CHIBI.trophy : (state === 'done' ? CHIBI.heart : CHIBI.star));
+          const offset = OFFSETS[nodeCounter % OFFSETS.length];
+          nodeCounter++;
+          nodes += `
+            <div class="map-row" style="transform: translateX(${offset}px)">
+              ${state === 'current' ? `<div class="map-bubble" style="--c:${col.c}">BẮT ĐẦU</div>` : ''}
+              <button type="button" class="map-node ${state}" style="--c:${col.c};--d:${col.d};--r:${col.r}" aria-label="${topic.title} - bài ${i + 1}" ${state === 'locked' ? 'disabled' : `onclick="startReviewSession('${topic.id}')"`}>${inner}</button>
+            </div>`;
+        }
 
         return `
-          <div onclick="startReviewSession('${topic.id}')" class="topic-card p-4 flex flex-col justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl ${topic.bg} flex items-center justify-center text-2xl shrink-0">
-                ${topic.icon}
+          <div class="mt-2">
+            <div class="map-banner" style="background:${col.c};position:relative;overflow:hidden;min-height:88px;display:flex;align-items:center;justify-content:space-between">
+              <div style="position:absolute;right:-20px;top:-34px;width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
+              <div style="position:absolute;left:42%;bottom:-38px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.1)"></div>
+              <div style="position:relative">
+                <div class="text-2xl font-black">Phần ${ti + 1}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
+                  ${CHIBI.star.replace('width="44" height="44"', 'width="26" height="26"')}
+                  <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff" fill-opacity=".9"/></svg>
+                  <svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff" fill-opacity=".7"/></svg>
+                </div>
               </div>
-              <div>
-                <h4 class="font-black text-gray-800 text-base leading-snug">${topic.title}</h4>
-                <span class="text-xs font-bold text-gray-400">${topicItems.length} đơn vị kiến thức</span>
-              </div>
+              <div style="position:relative;transform:rotate(8deg);margin-right:4px">${CHIBI.cup.replace('width="32" height="32"', 'width="64" height="64"')}</div>
             </div>
-            <div>
-              <div class="flex justify-between text-xs font-extrabold mb-1">
-                <span class="text-gray-400">Độ thuộc</span>
-                <span class="${topic.color}">${masteredInTopic}/${topicItems.length} (${pct}%)</span>
-              </div>
-              <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
-                <div class="h-full bg-duo-green rounded-full transition-all" style="width: ${pct}%"></div>
-              </div>
-            </div>
+            ${nodes}
           </div>
         `;
       }).join('');
@@ -1610,7 +1595,6 @@
       showFeedbackSheet(false, q.explanation);
     });
 
-    document.getElementById('btn-start-smart').addEventListener('click', () => startReviewSession('all'));
     document.getElementById('btn-restart').addEventListener('click', restartQuiz);
     document.getElementById('btn-back-lobby').addEventListener('click', () => {
       SoundFX.click();
@@ -1620,12 +1604,6 @@
       SoundFX.click();
       renderLobby();
     });
-    document.getElementById('btn-reset-progress').addEventListener('click', () => {
-      SoundFX.click();
-      SRS.reset();
-      renderLobby();
-    });
-
     // Bật / tắt âm thanh
     document.getElementById('btn-sound').addEventListener('click', () => {
       SoundFX.enabled = !SoundFX.enabled;

@@ -1007,18 +1007,20 @@
 
         return `
           <div class="mt-2">
-            <div class="map-banner" style="background:${col.c};position:relative;overflow:hidden;min-height:88px;display:flex;align-items:center;justify-content:space-between">
-              <div style="position:absolute;right:-20px;top:-34px;width:116px;height:116px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
-              <div style="position:absolute;left:42%;bottom:-38px;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.1)"></div>
-              <div style="position:relative">
-                <div class="text-2xl font-black">Phần ${ti + 1}</div>
-                <div style="display:flex;align-items:center;gap:6px;margin-top:6px">
-                  ${CHIBI.star.replace('width="44" height="44"', 'width="26" height="26"')}
-                  <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff" fill-opacity=".9"/></svg>
-                  <svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff" fill-opacity=".7"/></svg>
-                </div>
-              </div>
-              <div style="position:relative;transform:rotate(8deg);margin-right:4px">${CHIBI.cup.replace('width="32" height="32"', 'width="64" height="64"')}</div>
+            <div class="map-banner" style="background:linear-gradient(135deg,${col.c},${col.d});position:relative;overflow:hidden;min-height:100px;display:flex;align-items:center;justify-content:center;gap:12px">
+              <div style="position:absolute;right:-24px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.14)"></div>
+              <div style="position:absolute;left:-30px;bottom:-46px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)"></div>
+              ${(() => {
+                const spark = (l, t, s, o) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" style="position:absolute;left:${l};top:${t}"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#fff" fill-opacity="${o}"/></svg>`;
+                const dot = (l, t, s) => `<div style="position:absolute;left:${l};top:${t};width:${s}px;height:${s}px;border-radius:50%;background:rgba(255,255,255,.35)"></div>`;
+                const ring = `<div style="position:absolute;left:44%;top:-22px;width:64px;height:64px;border-radius:50%;border:5px solid rgba(255,255,255,.2)"></div>`;
+                const wave = `<svg viewBox="0 0 400 30" preserveAspectRatio="none" style="position:absolute;left:0;bottom:0;width:100%;height:28px"><path d="M0 18Q50 0 100 14T200 14T300 14T400 14V30H0Z" fill="rgba(255,255,255,.18)"/></svg>`;
+                return ring + wave +
+                  spark('10%', '18%', 22, .9) + spark('27%', '58%', 12, .7) + spark('62%', '14%', 12, .7) +
+                  spark('68%', '60%', 20, .9) + spark('84%', '20%', 14, .75) + spark('92%', '64%', 10, .7) +
+                  dot('20%', '30%', 8) + dot('38%', '68%', 6) + dot('76%', '38%', 9) + dot('6%', '66%', 6);
+              })()}
+              <div class="text-2xl font-black" style="position:relative;text-align:center">Phần ${ti + 1}</div>
             </div>
             ${nodes}
           </div>
